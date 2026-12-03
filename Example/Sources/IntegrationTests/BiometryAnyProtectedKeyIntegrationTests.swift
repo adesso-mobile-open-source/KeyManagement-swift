@@ -57,7 +57,7 @@ struct BiometryAnyProtectedKeyIntegrationTests {
     }
 
     @Test
-    func `Repeated sign calls reuse the same key`() async throws {
+    func `repeated sign calls reuse the same key`() async throws {
         defer { try? manager.removeKey(BiometrySigningKey()) }
         let payload = Data("hello".utf8)
         let ctx1 = try await evaluatedContext(reason: "First sign — BiometryAny")

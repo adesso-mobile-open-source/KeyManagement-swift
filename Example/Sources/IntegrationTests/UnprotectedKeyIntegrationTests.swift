@@ -91,7 +91,7 @@ struct UnprotectedKeyIntegrationTests {
     }
 
     @Test
-    func `Different payloads produce different signatures`() throws {
+    func `different payloads produce different signatures`() throws {
         defer { try? manager.removeKey(DeviceSigningKey()) }
         let sig1 = try manager.sign(payload: Data("payload1".utf8), with: DeviceSigningKey())
         let sig2 = try manager.sign(payload: Data("payload2".utf8), with: DeviceSigningKey())
@@ -99,7 +99,7 @@ struct UnprotectedKeyIntegrationTests {
     }
 
     @Test
-    func `Repeated sign calls reuse the same key`() throws {
+    func `repeated sign calls reuse the same key`() throws {
         defer { try? manager.removeKey(DeviceSigningKey()) }
         _ = try manager.sign(payload: Data("x".utf8), with: DeviceSigningKey())
         let pub1 = try manager.getPublicKey(DeviceSigningKey())

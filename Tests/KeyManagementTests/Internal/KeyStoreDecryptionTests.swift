@@ -37,7 +37,7 @@ import Testing
         }
     }
 
-    @Test func `SoftwareKeyStore decrypt with valid roundtrip`() throws {
+    @Test func `softwareKeyStore decrypt with valid roundtrip`() throws {
         let sut = SoftwareKeyStore(storage: PersistentKeyValueStoreSpy())
         try sut.createSigningKey(
             named: "k",
@@ -52,7 +52,7 @@ import Testing
     }
 
     @Test
-    func `SoftwareKeyStore decrypt with wrong password throws invalidPassword`() throws {
+    func `softwareKeyStore decrypt with wrong password throws invalidPassword`() throws {
         let sut = SoftwareKeyStore(storage: PersistentKeyValueStoreSpy())
         try sut.createSigningKey(
             named: "k",
@@ -66,7 +66,7 @@ import Testing
         }
     }
 
-    @Test func `SoftwareKeyStore decrypt with short payload throws invalidPayload`()
+    @Test func `softwareKeyStore decrypt with short payload throws invalidPayload`()
         throws {
         let sut = SoftwareKeyStore(storage: PersistentKeyValueStoreSpy())
         try sut.createSigningKey(

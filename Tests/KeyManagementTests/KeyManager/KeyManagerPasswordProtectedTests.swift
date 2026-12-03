@@ -22,7 +22,7 @@ import Testing
     struct TestKey: PasswordProtectedKey { let name = "TestKey" }
     let pwd = Data("secret".utf8)
 
-    @Test func `Auto-creates key on first sign when absent`() throws {
+    @Test func `auto-creates key on first sign when absent`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = false
         store.signStub = Data(repeating: 0xAB, count: 64)
@@ -31,7 +31,7 @@ import Testing
         #expect(store.createCallCount == 1)
     }
 
-    @Test func `Does not re-create when key already exists`() throws {
+    @Test func `does not re-create when key already exists`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store)
@@ -39,7 +39,7 @@ import Testing
         #expect(store.createCallCount == 0)
     }
 
-    @Test func `Throws configurationMismatch when trait differs`() throws {
+    @Test func `throws configurationMismatch when trait differs`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store, storedTrait: .biometryAny)
@@ -48,7 +48,7 @@ import Testing
         }
     }
 
-    @Test func `Maps invalidPassword store error`() throws {
+    @Test func `maps invalidPassword store error`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         store.signError = .cannotSignDataInvalidPassword(name: "TestKey")
@@ -58,7 +58,7 @@ import Testing
         }
     }
 
-    @Test func `Throws keyCreationFailed when auto-create fails`() throws {
+    @Test func `throws keyCreationFailed when auto-create fails`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = false
         store.createError = .cannotCreateKey(error: "SE error")
@@ -66,7 +66,7 @@ import Testing
         #expect(throws: SignPasswordError.self) { try mgr.sign(payload: Data(), with: TestKey(), password: pwd) }
     }
 
-    @Test func `Decrypt rejects payload shorter than 82 bytes`() throws {
+    @Test func `decrypt rejects payload shorter than 82 bytes`() throws {
         let mgr = makeManager(store: KeyStoreSpy())
         #expect(throws: DecryptPasswordError.invalidPayload) {
             try mgr.decrypt(encodedData: Data(repeating: 0, count: 81), with: TestKey(), password: pwd)

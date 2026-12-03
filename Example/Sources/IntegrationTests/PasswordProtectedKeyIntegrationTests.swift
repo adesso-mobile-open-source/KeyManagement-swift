@@ -106,7 +106,7 @@ struct PasswordProtectedKeyIntegrationTests {
     }
 
     @Test
-    func `Repeated sign calls use the same key`() throws {
+    func `repeated sign calls use the same key`() throws {
         defer { try? manager.removeKey(AppSigningKey()) }
         let payload = Data("hello".utf8)
         _ = try manager.sign(payload: payload, with: AppSigningKey(), password: password)
@@ -187,7 +187,7 @@ struct PasswordProtectedKeyIntegrationTests {
 
     @Test
     @KeyManagementActor
-    func `Using same key name with different trait throws configurationMismatch`() throws {
+    func `using same key name with different trait throws configurationMismatch`() throws {
         defer { try? manager.removeKey(AppSigningKey()) }
         struct BiometryKey: BiometryAnyProtectedKey { let name = "integration.password.signing" }
         _ = try manager.sign(payload: Data("x".utf8), with: AppSigningKey(), password: password)

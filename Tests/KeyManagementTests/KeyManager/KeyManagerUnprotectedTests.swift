@@ -21,7 +21,7 @@ import Testing
 @Suite("KeyManager — UnprotectedKey") struct KeyManagerUnprotectedTests {
     struct TestKey: UnprotectedKey { let name = "TestKey" }
 
-    @Test func `Auto-creates key on first sign when absent`() throws {
+    @Test func `auto-creates key on first sign when absent`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = false
         let mgr = makeManager(store: store)
@@ -29,7 +29,7 @@ import Testing
         #expect(store.createCallCount == 1)
     }
 
-    @Test func `Does not re-create when key already exists`() throws {
+    @Test func `does not re-create when key already exists`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store)
@@ -37,7 +37,7 @@ import Testing
         #expect(store.createCallCount == 0)
     }
 
-    @Test func `Throws configurationMismatch when trait differs`() throws {
+    @Test func `throws configurationMismatch when trait differs`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store, storedTrait: .password)
@@ -46,7 +46,7 @@ import Testing
         }
     }
 
-    @Test func `Decrypt rejects short payload`() throws {
+    @Test func `decrypt rejects short payload`() throws {
         let mgr = makeManager(store: KeyStoreSpy())
         #expect(throws: DecryptUnprotectedError.invalidPayload) {
             try mgr.decrypt(encodedData: Data(repeating: 0, count: 81), with: TestKey())

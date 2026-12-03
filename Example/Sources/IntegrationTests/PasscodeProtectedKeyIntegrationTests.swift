@@ -51,7 +51,7 @@ struct PasscodeProtectedKeyIntegrationTests {
     }
 
     @Test
-    func `Repeated sign calls reuse the same key`() async throws {
+    func `repeated sign calls reuse the same key`() async throws {
         defer { try? manager.removeKey(PasscodeSigningKey()) }
         let payload = Data("hello".utf8)
         _ = try manager.sign(payload: payload, with: PasscodeSigningKey())

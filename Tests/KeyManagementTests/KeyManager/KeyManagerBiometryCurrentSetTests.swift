@@ -22,7 +22,7 @@ import Testing
     struct TestKey: BiometryCurrentSetProtectedKey { let name = "TestKey" }
 
     @Test
-    func `Auto-creates key and stores enrollment baseline on first sign`() throws {
+    func `auto-creates key and stores enrollment baseline on first sign`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = false
         let monitor = KeyEnrollmentStateMonitorSpy()
@@ -32,7 +32,7 @@ import Testing
         #expect(monitor.storeCallCount == 1)
     }
 
-    @Test func `Does not re-create when key already exists`() throws {
+    @Test func `does not re-create when key already exists`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let monitor = KeyEnrollmentStateMonitorSpy()
@@ -42,7 +42,7 @@ import Testing
         #expect(store.createCallCount == 0)
     }
 
-    @Test func `Throws enrollmentChanged when enrollment has changed`() throws {
+    @Test func `throws enrollmentChanged when enrollment has changed`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let monitor = KeyEnrollmentStateMonitorSpy()
@@ -53,7 +53,7 @@ import Testing
         }
     }
 
-    @Test func `Throws configurationMismatch when trait differs`() throws {
+    @Test func `throws configurationMismatch when trait differs`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store, storedTrait: .password)
@@ -81,7 +81,7 @@ import Testing
     }
 
     @Test
-    func `Decrypt rejects short payload`() throws {
+    func `decrypt rejects short payload`() throws {
         let mgr = makeManager(store: KeyStoreSpy())
         #expect(throws: DecryptBiometryCurrentSetError.invalidPayload) {
             try mgr.decrypt(encodedData: Data(repeating: 0, count: 81), with: TestKey(), laContext: nil)
