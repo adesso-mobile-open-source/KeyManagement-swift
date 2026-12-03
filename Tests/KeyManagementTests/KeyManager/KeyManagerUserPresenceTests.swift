@@ -10,19 +10,19 @@
 //  You may obtain a copy of the License at
 //  http://www.apache.org/licenses/LICENSE-2.0
 
+@testable import KeyManagement
 import PersistentStorage
+
 //
 //  KeyManagement
 //
 import Testing
 
-@testable import KeyManagement
-
 @Suite("KeyManager — UserPresenceProtectedKey") @KeyManagementActor struct KeyManagerUserPresenceTests {
-
     struct TestKey: UserPresenceProtectedKey { let name = "TestKey" }
 
-    @Test("Auto-creates key on first sign when absent") func autoCreatesOnFirstSign() throws {
+    @Test
+    func `auto-creates key on first sign when absent`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = false
         let mgr = makeManager(store: store)
@@ -30,7 +30,8 @@ import Testing
         #expect(store.createCallCount == 1)
     }
 
-    @Test("Throws configurationMismatch when trait differs") func throwsConfigMismatch() throws {
+    @Test
+    func `throws configurationMismatch when trait differs`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store, storedTrait: .password)
@@ -39,7 +40,8 @@ import Testing
         }
     }
 
-    @Test("Maps userCancelled store error") func mapsUserCancelled() throws {
+    @Test
+    func `maps userCancelled store error`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         store.signError = .userCancelled(name: "TestKey")
@@ -49,7 +51,8 @@ import Testing
         }
     }
 
-    @Test("Decrypt rejects short payload") func decryptRejectsShortPayload() throws {
+    @Test
+    func `decrypt rejects short payload`() throws {
         let mgr = makeManager(store: KeyStoreSpy())
         #expect(throws: DecryptUserPresenceError.invalidPayload) {
             try mgr.decrypt(encodedData: Data(repeating: 0, count: 81), with: TestKey(), laContext: nil)
