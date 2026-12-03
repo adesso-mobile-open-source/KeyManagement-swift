@@ -21,7 +21,8 @@ import Testing
 @Suite("KeyManager — read-only operations") struct KeyManagerReadOnlyTests {
     struct AKey: PasswordProtectedKey { }
 
-    @Test func `hasKey forwards to backing store`() throws {
+    @Test
+    func `hasKey forwards to backing store`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store)
@@ -29,21 +30,24 @@ import Testing
         #expect(store.hasKeyCallCount == 1)
     }
 
-    @Test func `hasKey maps store error to lookupFailed`() throws {
+    @Test
+    func `hasKey maps store error to lookupFailed`() throws {
         let store = KeyStoreSpy()
         store.hasKeyError = .cannotGetPublicKey(name: "AKey", error: "oops")
         let mgr = makeManager(store: store)
         #expect(throws: HasKeyError.self) { try mgr.hasKey(AKey()) }
     }
 
-    @Test func `getPublicKey throws keyNotFound when absent`() throws {
+    @Test
+    func `getPublicKey throws keyNotFound when absent`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = false
         let mgr = makeManager(store: store)
         #expect(throws: GetPublicKeyError.keyNotFound(name: "AKey")) { try mgr.getPublicKey(AKey()) }
     }
 
-    @Test func `getPublicKey returns data when present`() throws {
+    @Test
+    func `getPublicKey returns data when present`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         store.getPublicKeyStub = Data([0x30, 0x01])
@@ -52,7 +56,8 @@ import Testing
         #expect(data == Data([0x30, 0x01]))
     }
 
-    @Test func `encrypt throws keyNotFound when absent`() throws {
+    @Test
+    func `encrypt throws keyNotFound when absent`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = false
         let mgr = makeManager(store: store)
@@ -61,7 +66,8 @@ import Testing
         }
     }
 
-    @Test func `removeKey calls store and clears config`() throws {
+    @Test
+    func `removeKey calls store and clears config`() throws {
         let store = KeyStoreSpy()
         let configSpy = PersistentKeyValueStoreSpy()
         let configStore = KeyConfigurationStore(storage: configSpy)

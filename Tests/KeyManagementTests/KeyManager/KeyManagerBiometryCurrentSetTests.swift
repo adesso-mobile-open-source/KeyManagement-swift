@@ -32,7 +32,8 @@ import Testing
         #expect(monitor.storeCallCount == 1)
     }
 
-    @Test func `does not re-create when key already exists`() throws {
+    @Test
+    func `does not re-create when key already exists`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let monitor = KeyEnrollmentStateMonitorSpy()
@@ -42,7 +43,8 @@ import Testing
         #expect(store.createCallCount == 0)
     }
 
-    @Test func `throws enrollmentChanged when enrollment has changed`() throws {
+    @Test
+    func `throws enrollmentChanged when enrollment has changed`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let monitor = KeyEnrollmentStateMonitorSpy()
@@ -53,7 +55,8 @@ import Testing
         }
     }
 
-    @Test func `throws configurationMismatch when trait differs`() throws {
+    @Test
+    func `throws configurationMismatch when trait differs`() throws {
         let store = KeyStoreSpy()
         store.hasKeyStub = true
         let mgr = makeManager(store: store, storedTrait: .password)

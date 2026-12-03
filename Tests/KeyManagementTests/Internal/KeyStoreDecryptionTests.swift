@@ -18,7 +18,8 @@ import PersistentStorage
 import Testing
 
 @Suite("KeyStoreDecryption") struct KeyStoreDecryptionTests {
-    @Test func `decrypt with short payload throws invalidPayload`() throws {
+    @Test
+    func `decrypt with short payload throws invalidPayload`() throws {
         let spy = KeyStoreSpy()
         // KeyStoreSpy.decrypt stub returns decryptStub by default;
         // the real implementations throw .invalidPayload for short payloads.
@@ -29,7 +30,8 @@ import Testing
         }
     }
 
-    @Test func `decrypt propagates store error`() throws {
+    @Test
+    func `decrypt propagates store error`() throws {
         let spy = KeyStoreSpy()
         spy.decryptError = .decryptionFailed(error: "mock")
         #expect(throws: KeyStoreError.decryptionFailed(error: "mock")) {
@@ -37,7 +39,8 @@ import Testing
         }
     }
 
-    @Test func `softwareKeyStore decrypt with valid roundtrip`() throws {
+    @Test
+    func `softwareKeyStore decrypt with valid roundtrip`() throws {
         let sut = SoftwareKeyStore(storage: PersistentKeyValueStoreSpy())
         try sut.createSigningKey(
             named: "k",
@@ -66,7 +69,8 @@ import Testing
         }
     }
 
-    @Test func `softwareKeyStore decrypt with short payload throws invalidPayload`()
+    @Test
+    func `softwareKeyStore decrypt with short payload throws invalidPayload`()
         throws {
         let sut = SoftwareKeyStore(storage: PersistentKeyValueStoreSpy())
         try sut.createSigningKey(
